@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CRUD Clientes</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+<h2>Crear Cliente</h2>
+<input id="rut" placeholder="RUT">
+<input id="nombre" placeholder="Nombre">
+<input id="edad" placeholder="Edad">
+<button onclick="crearCliente()">Crear</button>
+
+<h2>Modificar Nombre</h2>
+<input id="rut_mod" placeholder="RUT">
+<input id="nuevo_nombre" placeholder="Nuevo Nombre">
+<button onclick="modificarCliente()">Modificar</button>
+
+<h2>Consultar Clientes</h2>
+<input id="filtro" placeholder="RUT, nombre o edad">
+<button onclick="consultarCliente()">Consultar</button>
+<pre id="resultado"></pre>
+
+<h2>Eliminar Cliente</h2>
+<input id="elim_rut" placeholder="RUT">
+<button onclick="eliminarCliente()">Eliminar</button>
+
+<script>
+const base='http://localhost:3002/clientes';
+
+async function crearCliente(){
+  const rut=document.getElementById('rut').value;
+  const nombre=document.getElementById('nombre').value;
+  const edad=parseInt(document.getElementById('edad').value);
+  try{
+    const res=await axios.post(base,{rut,nombre,edad});
+    document.getElementById('resultado').textContent=JSON.stringify(res.data,null,2);
+  }catch(e){document.getElementById('resultado').textContent=e;}
+}
+
+async function modificarCliente(){
+  const rut=document.getElementById('rut_mod').value;
+  const nombre=document.getElementById('nuevo_nombre').value;
+  try{
+    const res=await axios.put(`${base}/${rut}`,{nombre});
+    document.getElementById('resultado').textContent=JSON.stringify(res.data,null,2);
+  }catch(e){document.getElementById('resultado').textContent=e;}
+}
+
+async function consultarCliente(){
+  const filtro=document.getElementById('filtro').value;
+  try{
+    const res=await axios.get(base,{params:{rut:filtro,nombre:filtro,edad:filtro}});
+    document.getElementById('resultado').textContent=JSON.stringify(res.data,null,2);
+  }catch(e){document.getElementById('resultado').textContent=e;}
+}
+
+async function eliminarCliente(){
+  const rut=document.getElementById('elim_rut').value;
+  try{
+    const res=await axios.delete(base,{params:{rut}});
+    document.getElementById('resultado').textContent=JSON.stringify(res.data,null,2);
+  }catch(e){document.getElementById('resultado').textContent=e;}
+}
+</script>
+</body>
+</html>
+
